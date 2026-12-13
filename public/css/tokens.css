@@ -1,0 +1,31 @@
+/* Change the look of the whole app here. */
+:root {
+  --brown: #423425;
+  --navy: #0F1D3E;
+  --slate: #536C7A;
+  --sky: #B9CBD4;
+  --ivory: #E5DFD6;
+
+  --bg: #F6F2EC;
+  --card: #FFFDFB;
+  --tint: #F1EBE3;
+  --ink: #241E18;
+  --muted: #7A6F64;
+  --line: #E2D8CB;
+  --line-strong: #CBBCA9;
+  --danger: #8C2F1F;
+  --good: #2C5440;
+
+  --shadow-1: 0 1px 2px rgba(66, 52, 37, .06), 0 2px 6px rgba(66, 52, 37, .05);
+  --shadow-2: 0 2px 4px rgba(66, 52, 37, .07), 0 8px 20px rgba(66, 52, 37, .09);
+  --shadow-3: 0 4px 10px rgba(66, 52, 37, .10), 0 18px 40px rgba(66, 52, 37, .14);
+
+  --radius: 14px;
+  --radius-small: 10px;
+
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'Commissioner', system-ui, sans-serif;
+
+  --tabbar: 64px;
+  --safe: env(safe-area-inset-bottom, 0px);
+}

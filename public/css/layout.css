@@ -1,0 +1,50 @@
+/* top bar */
+.topbar { display: flex; align-items: center; gap: 1.5rem; padding: .5rem 1rem; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-1); }
+.brand { font: 600 1.2rem var(--serif); color: var(--brown); text-decoration: none; white-space: nowrap; }
+.topnav { display: none; flex: 1; gap: .25rem; }
+.topnav a { display: inline-flex; align-items: center; gap: .4rem; min-height: 48px; padding: 0 .75rem; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
+.topnav a.is-current { color: var(--ink); border-bottom-color: var(--brown); }
+.count { min-width: 1.35rem; padding: 0 .35rem; font-size: .75rem; line-height: 1.35rem; text-align: center; color: var(--card); background: var(--brown); border-radius: 6px; }
+.topbar-end { display: flex; align-items: center; gap: .75rem; margin-left: auto; font-size: .9rem; }
+.langs { display: inline-flex; gap: .15rem; }
+.langs a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 48px; font-size: .85rem; text-decoration: none; color: var(--muted); }
+.langs a.is-current { color: var(--ink); font-weight: 600; text-decoration: underline; }
+
+/* the admin navigation stays reachable on a phone: its own scrolling line */
+.is-admin .topbar { flex-wrap: wrap; row-gap: 0; }
+.is-admin .topnav { display: flex; order: 3; flex: 1 0 100%; overflow-x: auto; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+.is-investor .wrap { padding-bottom: calc(var(--tabbar) + var(--safe) + 1.5rem); }
+
+/* fixed bottom bar, phones only */
+.tabbar {
+  position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr);
+  height: calc(var(--tabbar) + var(--safe)); padding-bottom: var(--safe);
+  background: rgba(255, 253, 251, .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+}
+.tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; font-size: .7rem; text-decoration: none; color: var(--muted); }
+.tabbar a.is-current { color: var(--brown); font-weight: 600; box-shadow: inset 0 2px 0 var(--brown); }
+
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .5rem; }
+.section-head h1, .section-head h2 { margin: 0; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2rem; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 860px) {
+  .topbar, .is-admin .topbar { flex-wrap: nowrap; padding: .35rem 2rem; }
+  .topnav, .is-admin .topnav { display: flex; order: 0; flex: 1; overflow: visible; }
+  .tabbar { display: none; }
+  .wrap { padding: 2rem 2rem 3rem; }
+  .is-investor .wrap { padding-bottom: 3rem; }
+  .columns { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .columns.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -1,0 +1,16 @@
+.split { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
+.split-photo { position: relative; height: 34vh; min-height: 220px; overflow: hidden; }
+.split-photo img { width: 100%; height: 100%; object-fit: cover; }
+.split-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 29, 62, .72), transparent 65%); }
+.split-photo figcaption { position: absolute; z-index: 1; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; font: 500 1.5rem/1.25 var(--serif); color: #fff; }
+.split-form { display: flex; flex-direction: column; padding: .75rem 1.25rem 1.5rem; }
+.split-head { display: flex; justify-content: space-between; align-items: center; }
+.split-body { width: 100%; max-width: 24rem; margin: auto; padding: 1.5rem 0; }
+.error-page { max-width: 28rem; margin: 15vh auto; text-align: center; }
+@media (min-width: 860px) {
+  .split { grid-template-columns: 1.15fr 1fr; }
+  .split-photo { height: auto; }
+  .split-photo img { position: absolute; inset: 0; }
+  .split-photo figcaption { left: 3rem; right: 3rem; bottom: 3rem; font-size: 2.25rem; }
+  .split-form { padding: 1.5rem 3rem; }
+}
